@@ -12,5 +12,6 @@ namespace Crud2Operation.Repository
 		void UpdateStudent(Student student);
 
 		void DeleteStudent(int id);
+		Task DeleteMultipleStudentsAsync(List<int> studentIds);
 	}
 }

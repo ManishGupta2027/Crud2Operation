@@ -101,5 +101,29 @@ namespace Crud2Operation.Controllers
 				return View();
 			}
 		}
+
+		[HttpPost]
+		[ValidateAntiForgeryToken]
+		public async Task<IActionResult> DeleteMultiple(List<int> studentIds)
+		{
+			if (studentIds == null || !studentIds.Any())
+			{
+				TempData["Error"] = "Please select at least one student to delete.";
+				return RedirectToAction(nameof(Index));
+			}
+
+			try
+			{
+				await _studentRepository.DeleteMultipleStudentsAsync(studentIds);
+				TempData["Success"] = $"{studentIds.Count} student(s) deleted successfully.";
+			}
+			catch (Exception ex)
+			{
+				TempData["Error"] = $"Error deleting students: {ex.Message}";
+			}
+
+			return RedirectToAction(nameof(Index));
+		}
+
 	}
 }

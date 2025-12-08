@@ -1,5 +1,6 @@
 ﻿using Crud2Operation.Data;
 using Crud2Operation.Models;
+using Microsoft.EntityFrameworkCore;
 
 namespace Crud2Operation.Repository
 {
@@ -38,6 +39,19 @@ namespace Crud2Operation.Repository
 			{
 				_dbContext.Students.Remove(student);
 				_dbContext.SaveChanges();
+			}
+		}
+
+		public async Task DeleteMultipleStudentsAsync(List<int> studentIds)
+		{
+			var students = await _dbContext.Students
+				.Where(s => studentIds.Contains(s.Id))
+				.ToListAsync();
+
+			if (students.Any())
+			{
+				_dbContext.Students.RemoveRange(students);
+				await _dbContext.SaveChangesAsync();
 			}
 		}
 	}
